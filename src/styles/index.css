@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brain-ink: #0a0a0f;
+    --brain-ink-soft: #1a1a2e;
+    --brain-paper: #f8f9fa;
+    --brain-amber: #f59e0b;
+    --brain-sage: #10b981;
+    --brain-rust: #ef4444;
+    --brain-line: #2d2d3a;
+    --brain-text-muted: #6b7280;
+  }
+
+  * {
+    border-color: var(--brain-line);
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #f8f9fa;
+    @apply font-sans antialiased;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: var(--brain-ink-soft);
+    backdrop-filter: blur(24px);
+    border-radius: 1rem;
+    border: 1px solid var(--brain-line);
+  }
+
+  .btn-primary {
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    background-color: var(--brain-amber);
+    color: var(--brain-ink);
+  }
+  
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+  
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+  
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    color: var(--brain-paper);
+    border: 1px solid var(--brain-line);
+  }
+  
+  .btn-secondary:hover {
+    background-color: var(--brain-ink-soft);
+  }
+  
+  .btn-secondary:active {
+    transform: scale(0.95);
+  }
+  
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    background-color: var(--brain-ink);
+    border: 1px solid var(--brain-line);
+    color: var(--brain-paper);
+  }
+  
+  .input-field::placeholder {
+    color: var(--brain-text-muted);
+  }
+  
+  .input-field:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgb(245 158 11 / 0.5);
+  }
+
+  .metric-card {
+    background-color: var(--brain-ink-soft);
+    backdrop-filter: blur(24px);
+    border-radius: 1rem;
+    border: 1px solid var(--brain-line);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+    cursor: pointer;
+    color: var(--brain-text-muted);
+  }
+  
+  .nav-item:hover {
+    background-color: var(--brain-ink-soft);
+    color: var(--brain-paper);
+  }
+
+  .nav-item.active {
+    background-color: rgb(245 158 11 / 0.1);
+    color: var(--brain-amber);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
